@@ -1,39 +1,17 @@
-DC            = cd srcs && docker compose
-VOLUME_PATH   = /home/$(USER)/data
-WP_VOL        = $(VOLUME_PATH)/wordpress
-DB_VOL        = $(VOLUME_PATH)/mariadb
-DOMAIN        = $(USER).42.fr
- 
-all: setup build up
- 
-setup:
-	@mkdir -p $(WP_VOL) $(DB_VOL)
-	@grep -q "$(DOMAIN)" /etc/hosts || echo "127.0.0.1 $(DOMAIN)" | sudo tee -a /etc/hosts
- 
-build:
-	@$(DC) build --no-cache
- 
-up:
-	@$(DC) up -d
- 
+all:
+	mkdir -p /home/kali/data/wordpress
+	mkdir -p /home/kali/data/mariadb
+	docker compose -f srcs/docker-compose.yml --env-file srcs/.env up -d --build
+
 down:
-	@$(DC) down
- 
-clean: down
-	@docker system prune -af
-	@docker volume ls -q | xargs -r docker volume rm
- 
+	docker compose -f srcs/docker-compose.yml --env-file srcs/.env down
+
+clean:
+	docker compose -f srcs/docker-compose.yml --env-file srcs/.env down --rmi all -v
+
 fclean: clean
-	@sudo rm -rf $(VOLUME_PATH)
-	@sudo sed -i '/$(DOMAIN)/d' /etc/hosts
- 
-logs:
-	@$(DC) logs -f
- 
-status:
-	@$(DC) ps
- 
+	sudo rm -rf /home/kali/data
+
 re: fclean all
- 
-.PHONY: all setup build up down clean fclean logs status re
- 
+
+.PHONY: all down re clean fclean

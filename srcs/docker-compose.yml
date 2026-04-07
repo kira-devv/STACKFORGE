@@ -1,64 +1,58 @@
+version: '3.8'
+
+networks:
+  inception:
+    driver: bridge
+
+volumes:
+  mariadb:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/${USER}/data/mariadb
+  wordpress:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/${USER}/data/wordpress
+
 services:
   mariadb:
-    image: "mariadb:inception"
-    build:
-      context: requirements/mariadb
-      dockerfile: Dockerfile
+    build: requirements/mariadb
     container_name: mariadb
+    env_file: .env
     volumes:
-      - mariadb_data:/var/lib/mysql
+      - mariadb:/var/lib/mysql
     networks:
-      - inception_network
-    env_file:
-      - .env
-    restart: always
+      - inception
+    restart: unless-stopped
 
   wordpress:
-    image: "wordpress:inception"
-    build:
-      context: requirements/wordpress
-      dockerfile: Dockerfile
+    build: requirements/wordpress
     container_name: wordpress
+    env_file: .env
     volumes:
-      - wordpress_data:/var/www/html
+      - wordpress:/var/www/html
     networks:
-      - inception_network
-    env_file:
-      - .env
+      - inception
     depends_on:
       - mariadb
-    restart: always
+    restart: unless-stopped
 
   nginx:
-    image: "nginx:inception"
     build:
       context: requirements/nginx
-      dockerfile: Dockerfile
+      args:
+        DOMAIN_NAME: ${DOMAIN_NAME}
     container_name: nginx
     ports:
       - "443:443"
     volumes:
-      - wordpress_data:/var/www/html
+      - wordpress:/var/www/html
     networks:
-      - inception_network
+      - inception
     depends_on:
       - wordpress
-    restart: always
-
-networks:
-  inception_network:
-    driver: bridge
-
-volumes:
-  wordpress_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${VOLUME_PATH}/wordpress
-  mariadb_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${VOLUME_PATH}/mariadb
+    restart: unless-stopped
