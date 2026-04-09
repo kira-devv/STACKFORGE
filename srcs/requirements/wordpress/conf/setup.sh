@@ -7,7 +7,7 @@ if [ ! -f wp-config.php ]; then
     wp config create --allow-root \
         --dbname=${MYSQL_DATABASE} \
         --dbuser=${MYSQL_USER} \
-        --dbpass=${MYSQL_PASSWORD} \
+        --dbpass=$(cat /run/secrets/db_password) \
         --dbhost=mariadb:3306
     wp core install --allow-root \
         --url=https://${DOMAIN_NAME} \
