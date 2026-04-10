@@ -126,7 +126,7 @@ In addition to the mandatory services, the following bonus features are implemen
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/ahalaoui/inception.git
+git clone https://github.com/kira-leet/inception.git
 cd inception
 ```
 
@@ -208,18 +208,4 @@ Static website         ->  https://ahalaoui.42.fr:8080
 - Docker Volumes vs Bind Mounts    ->  https://docs.docker.com/storage/volumes/
 - Understanding Docker Secrets     ->  https://docs.docker.com/engine/swarm/secrets/
 - TLS Configuration in NGINX       ->  https://nginx.org/en/docs/http/configuring_https_servers.html
-
-### AI Usage
-
-AI (Claude by Anthropic) was used during this project for the following tasks:
-
-- **Debugging configuration files** — Identifying syntax errors and misconfigurations in
-  NGINX, Docker Compose, and container entrypoint scripts.
-- **Understanding concepts** — Clarifying the differences between Docker networking modes,
-  volume types, and secrets management.
-- **Writing shell scripts** — Drafting and refining the entrypoint scripts for WordPress
-  and MariaDB initialization.
-- **Documentation** — Generating and structuring this README, USER_DOC.md, and DEV_DOC.md.
-
-AI was used as a **support tool**, not as a replacement for understanding. All generated
-content was reviewed, tested, and adapted to fit the actual project requirements.
+  
