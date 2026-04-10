@@ -1,5 +1,13 @@
 #!/bin/bash
 
+if [ -f /run/secrets/db_password ]; then
+    MYSQL_PASSWORD=$(cat /run/secrets/db_password)
+fi
+
+if [ -f /run/secrets/db_root_password ]; then
+    MYSQL_ROOT_PASSWORD=$(cat /run/secrets/db_root_password)
+fi
+#
 # Create socket directory
 mkdir -p /run/mysqld
 chown -R mysql:mysql /run/mysqld

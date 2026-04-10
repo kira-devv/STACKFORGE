@@ -1,4 +1,62 @@
 
+# networks:
+#   inception:
+#     driver: bridge
+
+# volumes:
+#   mariadb:
+#     driver: local
+#     driver_opts:
+#       type: none
+#       o: bind
+#       device: /home/${USER}/data/mariadb
+#   wordpress:
+#     driver: local
+#     driver_opts:
+#       type: none
+#       o: bind
+#       device: /home/${USER}/data/wordpress
+
+# services:
+#   mariadb:
+#     build: requirements/mariadb
+#     container_name: mariadb
+#     env_file: .env
+#     volumes:
+#       - mariadb:/var/lib/mysql
+#     networks:
+#       - inception
+#     restart: unless-stopped
+
+#   wordpress:
+#     build: requirements/wordpress
+#     container_name: wordpress
+#     env_file: .env
+#     volumes:
+#       - wordpress:/var/www/html
+#     networks:
+#       - inception
+#     depends_on:
+#       - mariadb
+#     restart: unless-stopped
+
+#   nginx:
+#     build:
+#       context: requirements/nginx
+#       args:
+#         DOMAIN_NAME: ahalaoui.42.fr
+#     container_name: nginx
+#     ports:
+#       - "443:443"
+#     volumes:
+#       - wordpress:/var/www/html
+#     networks:
+#       - inception
+#     depends_on:
+#       - wordpress
+#     restart: unless-stopped
+
+
 networks:
   inception:
     driver: bridge
@@ -9,19 +67,29 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/kali/data/mariadb
+      device: /home/${USER}/data/mariadb
   wordpress:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/kali/data/wordpress
+      device: /home/${USER}/data/wordpress
+secrets:
+  db_password:
+    file: ../secrets/db_password.txt
+  db_root_password:
+    file: ../secrets/db_root_password.txt
+  credentials:
+    file: ../secrets/credentials.txt
 
 services:
   mariadb:
     build: requirements/mariadb
     container_name: mariadb
     env_file: .env
+    secrets:
+      - db_password
+      - db_root_password
     volumes:
       - mariadb:/var/lib/mysql
     networks:
@@ -32,6 +100,8 @@ services:
     build: requirements/wordpress
     container_name: wordpress
     env_file: .env
+    secrets:
+      - db_password
     volumes:
       - wordpress:/var/www/html
     networks:
