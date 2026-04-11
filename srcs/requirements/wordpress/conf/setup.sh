@@ -2,8 +2,11 @@
 mkdir -p /var/www/html
 cd /var/www/html
 
+WP_ADMIN_PASSWORD=$(sed -n '1p' /run/secrets/credentials)
+WP_USER_PASSWORD=$(sed -n '2p' /run/secrets/credentials)
+
 if [ ! -f wp-config.php ]; then
-    wp core download --allow-root
+    # wp core download --allow-root
     wp config create --allow-root \
         --dbname=${MYSQL_DATABASE} \
         --dbuser=${MYSQL_USER} \
