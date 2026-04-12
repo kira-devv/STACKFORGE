@@ -1,0 +1,12 @@
+FROM alpine:3.19
+
+RUN apk add --no-cache ca-certificates
+
+ADD https://github.com/google/cadvisor/releases/download/v0.47.2/cadvisor-v0.47.2-linux-amd64 /usr/bin/cadvisor
+
+RUN chmod +x /usr/bin/cadvisor
+
+EXPOSE 8081
+
+CMD ["cadvisor", "-port=8081", "-url_base_prefix=/cadvisor"]
+# CMD ["cadvisor", "-port=8081"]
