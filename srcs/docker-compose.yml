@@ -36,7 +36,7 @@ services:
       - mariadb:/var/lib/mysql
     networks:
       - inception
-    restart: unless-stopped
+    restart: always
 
   wordpress:
     build: requirements/wordpress
@@ -51,7 +51,7 @@ services:
       - inception
     depends_on:
       - mariadb
-    restart: unless-stopped
+    restart: always
 
   nginx:
     build:
@@ -67,4 +67,4 @@ services:
       - inception
     depends_on:
       - wordpress
-    restart: unless-stopped
+    restart: always
