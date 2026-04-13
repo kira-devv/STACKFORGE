@@ -1,0 +1,21 @@
+FROM debian:bullseye
+
+RUN apt-get update && apt-get install -y \
+    nginx \
+    php \
+    php-fpm \
+    php-mysql \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN wget -O /var/www/html/adminer.php \
+    https://www.adminer.org/latest.php
+
+COPY adminer.conf /etc/nginx/sites-available/default
+COPY start.sh /start.sh
+
+RUN chmod +x /start.sh
+
+EXPOSE 8080
+
+CMD ["/start.sh"]

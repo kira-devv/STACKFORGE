@@ -69,6 +69,15 @@ services:
       - wordpress
     restart: always
 
+  redis:
+    build: requirements/bonus/redis
+    container_name: redis
+    networks:
+      - inception
+    depends_on:
+      - wordpress
+    restart: always
+
   cadvisor:
     build: requirements/bonus/cadvisor
     container_name: cadvisor
@@ -79,4 +88,20 @@ services:
       - /var/run:/var/run:ro
       - /sys:/sys:ro
       - /var/lib/docker/:/var/lib/docker:ro
+    restart: always
+
+  website:
+    build: requirements/bonus/website
+    container_name: website
+    networks:
+      - inception
+    restart: always
+
+  adminer:
+    build: requirements/bonus/adminer
+    container_name: adminer
+    networks:
+      - inception
+    depends_on:
+      - mariadb
     restart: always
