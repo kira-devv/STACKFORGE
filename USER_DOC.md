@@ -15,6 +15,8 @@ The Inception stack runs the following services:
 | **MariaDB** | Relational database used by WordPress. | Internal only |
 | **Redis** *(bonus)* | In-memory cache layer for WordPress performance. | Internal only |
 | **Static Website** *(bonus)* | A standalone static showcase site. | 8080 (or configured) |
+| **ADMINER** *(bonus)* | Lightweight web-based database management interface.	8080 (or configured)
+| **CADVISOR** *(bonus)* | Real-time resource usage and performance monitoring for containers.8080 (or configured)
 
 All services run inside Docker containers and communicate through an isolated Docker network. Only NGINX (and the static site, if applicable) exposes ports to the outside.
 
@@ -86,6 +88,17 @@ https://your_login.42.fr:8080
 
 *(Adjust the port if you changed the default configuration.)*
 
+### ADMINER *(bonus)*
+
+```
+https://your_login.42.fr/adminer
+```
+
+### Cadvisor
+
+```
+https://your_login.42.fr/cadvisor
+```
 ---
 
 ## 4. Locating and Managing Credentials
