@@ -130,7 +130,7 @@ In addition to the mandatory services, the following bonus features are implemen
 1. Clone the repository:
 
 ```bash
-git clone "LINK"
+git clone https://github.com/kira-leet/inception.git
 cd inception
 ```
 
