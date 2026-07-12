@@ -25,7 +25,6 @@ Make sure the following tools are installed on your system:
 inception/
 ├── Makefile
 ├── .env                        ← Non-sensitive environment variables (not committed)
-├── .env.example                ← Template to copy from
 ├── secrets/                    ← Secret files (not committed)
 │   ├── db_password.txt
 │   ├── db_root_password.txt
@@ -46,10 +45,18 @@ inception/
         │   └── tools/
         │       └── docker-entrypoint.sh
         ├── redis/              ← Bonus
+        |   ├── redis.conf
         │   └── Dockerfile
         └── website/            ← Bonus
-            ├── Dockerfile
-            └── www/
+        |   ├── Dockerfile
+        |   └── site/
+        |     └── index.html
+        └── Adminer/            ← Bonus
+        |    ├── adminer.conf
+        |    ├── Dockerfile
+        |    └── start.sh
+        └── Cadvisor/           ← Bonus
+             └── Dockerfile
 ```
 
 ### Configuration Files
