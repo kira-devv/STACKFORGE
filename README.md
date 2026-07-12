@@ -110,6 +110,9 @@ In addition to the mandatory services, the following bonus features are implemen
 
 - **Static Website** — A simple static website (HTML/CSS/JS, no PHP) served by its own dedicated container as a standalone showcase page, separate from the main WordPress stack.
 
+- **Adminer** — A lightweight, single-file database management tool providing a streamlined web interface for managing the MariaDB instance.
+
+- **cAdvisor** (Container Advisor) — A monitoring service that tracks and exports real-time resource usage (CPU, memory, network) for all running containers in the infrastructure.
 ---
 
 ## Instructions
@@ -126,7 +129,7 @@ In addition to the mandatory services, the following bonus features are implemen
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/kira-leet/inception.git
+git clone "LINK"
 cd inception
 ```
 
@@ -136,7 +139,7 @@ cd inception
 cp .env.example .env
 ```
 
-Edit `.env` to set your domain name (e.g. `ahalaoui.42.fr`) and other non-sensitive variables.
+Edit `.env` to set your domain name (e.g. `your_login.42.fr`) and other non-sensitive variables.
 
 3. Create the required secret files inside the `secrets/` directory:
 
@@ -158,7 +161,7 @@ printf "your_wp_admin_password" > secrets/wp_admin_password.txt
 4. Add your domain to `/etc/hosts` if running locally:
 
 ```
-127.0.0.1   ahalaoui.42.fr
+127.0.0.1   your_login.42.fr
 ```
 
 ### Build and Run
@@ -180,9 +183,9 @@ make re
 ### Access
 
 ```
-WordPress site         ->  https://ahalaoui.42.fr
-WordPress admin panel  ->  https://ahalaoui.42.fr/wp-admin
-Static website         ->  https://ahalaoui.42.fr:8080
+WordPress site         ->  https://your_login.42.fr
+WordPress admin panel  ->  https://your_login.42.fr/wp-admin
+Static website         ->  https://your_login.42.fr:8080
 ```
 
 > The NGINX container uses a self-signed TLS certificate. Your browser will show a
