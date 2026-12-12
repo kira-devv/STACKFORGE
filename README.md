@@ -192,7 +192,7 @@ WordPress site         ->  https://ahalaoui.42.fr
 WordPress admin panel  ->  https://ahalaoui.42.fr/wp-admin
 Static website         ->  https://ahalaoui.42.fr/website
 Adminer                ->  https://ahalaoui.42.fr/adminer0
-Cadvisor                ->  https://ahalaoui.42.fr/cadvisor
+Cadvisor                ->  https://ahalaoui.42.fr/cadvisor 
 
 ```0
 >>>>>>> refs/remotes/origin/main
