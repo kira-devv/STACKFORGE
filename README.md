@@ -2,11 +2,12 @@
 
 ---
 
-# Inception
+# STACKFORGE
+
 
 ## Description
 
-Inception is a system administration project from the 42 school curriculum. The goal is to broaden knowledge of system administration by using **Docker** to virtualize a small but complete web infrastructure. Every component of the stack runs inside its own dedicated container, built from scratch using either Alpine Linux or Debian as base images — no pre-built Docker Hub images are allowed for the core services.
+STACKFORGE is a system administration project from the 42 school curriculum. The goal is to broaden knowledge of system administration by using **Docker** to virtualize a small but complete web infrastructure. Every component of the stack runs inside its own dedicated container, built from scratch using either Alpine Linux or Debian as base images — no pre-built Docker Hub images are allowed for the core services.
 
 The infrastructure is composed of the following mandatory services:
 
