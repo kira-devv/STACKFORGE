@@ -112,13 +112,7 @@ In addition to the mandatory services, the following bonus features are implemen
 
 - **Adminer** — A lightweight, single-file database management tool providing a streamlined web interface for managing the MariaDB instance.
 
-<<<<<<< HEAD
-- **cAdvisor** (Container Advisor) — A monitoring service that tracks and exports real-time resource usage (CPU, memory, network) for all running containers in the infrastructure.
-=======
 - **cAdvisor** — A monitoring service that tracks and exports real-time resource usage (CPU, memory, network) for all running containers in the infrastructure.
-
->>>>>>> refs/remotes/origin/main
----
 
 ## Instructions
 
@@ -143,13 +137,8 @@ cd inception
 ```bash
 cp .env.example .env
 ```
-
-<<<<<<< HEAD
-Edit `.env` to set your domain name (e.g. `your_login.42.fr`) and other non-sensitive variables.
-=======
-Edit `.env` to set your domain name (e.g. `yourlogin.42.fr`) and other non-sensitive variables.
->>>>>>> refs/remotes/origin/main
-
+ `.env` to set your domain name (e.g. `yourlogin.42.fr`) and other non-sensitive variables.
+ 
 3. Create the required secret files inside the `secrets/` directory:
 
 ```
