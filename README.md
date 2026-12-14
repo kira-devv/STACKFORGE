@@ -156,11 +156,7 @@ printf "your_wp_admin_password" > secrets/wp_admin_password.txt
 4. Add your domain to `/etc/hosts` if running locally:
 
 ```
-<<<<<<< HEAD
 127.0.0.1   your_login.42.fr
-=======
-127.0.0.1   yourlogin.42.fr
->>>>>>> refs/remotes/origin/main
 ```
 
 ### Build and Run
@@ -182,7 +178,7 @@ make re
 ### Access
 
 ```
-<<<<<<< HEAD
+
 WordPress site         ->  https://your_login.42.fr
 WordPress admin panel  ->  https://your_login.42.fr/wp-admin
 Static website         ->  https://your_login.42.fr:8080
@@ -195,7 +191,7 @@ Adminer                ->  https://ahalaoui.42.fr/adminer0
 Cadvisor                ->  https://ahalaoui.42.fr/cadvisor 
 
 ```0
->>>>>>> refs/remotes/origin/main
+
 
 > The NGINX container uses a self-signed TLS certificate. Your browser will show a
 > security warning — this is expected. Accept the exception to proceed.
